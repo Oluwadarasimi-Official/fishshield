@@ -74,11 +74,11 @@ function fisherMeta(id) {
 
 function renderClaims() {
   var el = $('#claimQueue');
-  if (!CLAIMS.length) { el.innerHTML = '<div class="empty glass"><div class="big">✅</div>No claims yet.</div>'; return; }
+  if (!CLAIMS.length) { el.innerHTML = '<div class="empty glass"><div class="big"></div>No claims yet.</div>'; return; }
   el.innerHTML = CLAIMS.map(function (c) {
     var photo = c.photo_data
       ? '<img class="thumb" src="' + c.photo_data + '" alt="Claim photo">'
-      : '<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:26px;background:#eaf1ff">📷</div>';
+      : '<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:26px;background:#eaf1ff"></div>';
     return '<div class="glass item"><div class="claim-row">' + photo +
       '<div class="cb"><div class="row1"><b>' + esc(fisherName(c.fisherman_id)) + '</b>' +
       '<span class="badge b-' + c.status + '">' + c.status + '</span></div>' +
@@ -105,7 +105,7 @@ async function renderMembers(tx) {
       '<span class="badge b-ACTIVE">' + r.pols.length + ' active</span></div>' +
       '<div class="meta">' + esc(r.f.community) + ', ' + esc(r.f.state) + ' • ' + esc(r.f.phone) + '</div>' +
       '<div class="meta2">Cover: ' + (r.pols.length ? r.pols.map(function (p) { return esc(p.plan_name) + ' (' + esc(p.code) + ')'; }).join(', ') : 'None') + ' • Wallet ' + N(r.bal) + '</div></div>';
-  }).join('') : '<div class="empty glass"><div class="big">🎣</div>No members yet.</div>';
+  }).join('') : '<div class="empty glass"><div class="big"></div>No members yet.</div>';
 }
 
 function renderActivity(tx) {
@@ -129,7 +129,7 @@ function openClaim(claimId) {
     '<div class="sheet-b"><h2>Claim ' + esc(c.code) + '</h2>' +
     '<p class="desc">' + esc(fisherName(c.fisherman_id)) + ' • ' + esc(fisherMeta(c.fisherman_id)) + '<br>' +
     esc(c.plan_name) + ' • Amount claimed: <b style="color:var(--ink)">' + N(c.amount) + '</b></p>' +
-    '<div class="glass-soft" style="padding:14px"><b>What happened</b><p style="color:var(--muted);font-size:14px;margin-top:4px">' + esc(c.description) + '</p></div>' +
+    '<div class="summary"><b>What happened</b><p style="color:var(--muted);font-size:14px;margin-top:4px">' + esc(c.description) + '</p></div>' +
     (c.photo_data ? '<img class="claim-photo" src="' + c.photo_data + '" alt="Damage photo">' : '<p class="desc" style="margin-top:10px">No photo attached to this claim.</p>') +
     '<div class="field" style="margin-top:12px"><label>Decision note (shown to the fisherman)</label>' +
     '<input id="decNote" placeholder="e.g. Verified — payout approved"></div>' +
