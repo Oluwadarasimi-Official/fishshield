@@ -50,10 +50,10 @@ async function enterApp() {
     var existing = await FSDB.findFishermanByPhone(phone);
     if (existing) {
       ME = existing;
-      toast('Welcome back, ' + ME.name.split(' ')[0] + ' 👋');
+      toast('Welcome back, ' + ME.name.split(' ')[0] + '');
     } else {
-      if (!name) { toast('Enter your name to sign up'); btn.disabled = false; btn.innerHTML = 'Enter FishShield →'; return; }
-      if (!community || !state) { toast('Add your community and state'); btn.disabled = false; btn.innerHTML = 'Enter FishShield →'; return; }
+      if (!name) { toast('Enter your name to sign up'); btn.disabled = false; btn.innerHTML = 'Continue'; return; }
+      if (!community || !state) { toast('Add your community and state'); btn.disabled = false; btn.innerHTML = 'Continue'; return; }
       ME = await FSDB.createFisherman({ name: name, phone: phone, community: community, state: state });
       await FSDB.addTx({ fisherman_id: ME.id, kind: 'TOPUP', amount: 5000, note: 'Welcome demo top-up' });
       toast('Welcome to FishShield, ' + name.split(' ')[0] + '! ₦5,000 demo funds added.');
@@ -64,7 +64,7 @@ async function enterApp() {
     toast('Could not sign in — try again');
   }
   btn.disabled = false;
-  btn.innerHTML = 'Enter FishShield →';
+  btn.innerHTML = 'Continue';
 }
 
 function enterHome() {
@@ -105,7 +105,7 @@ function planCard(p) {
     '</article>';
 }
 function renderPlans() {
-  var html = PLANS.length ? PLANS.map(planCard).join('') : '<div class="empty"><div class="big">🛟</div>No plans right now — check back soon.</div>';
+  var html = PLANS.length ? PLANS.map(planCard).join('') : '<div class="empty"><div class="big"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div>No plans right now — check back soon.</div>';
   var a = $('#planList'); if (a) a.innerHTML = html;
   var b = $('#planList2'); if (b) b.innerHTML = html;
 }
@@ -125,7 +125,7 @@ function buyPlan(planId) {
     '<div class="sheet" style="position:relative"><button class="close-x" onclick="closeSheet()">✕</button>' +
     '<div class="sheet-b"><h2>' + esc(p.name) + '</h2>' +
     '<p class="desc">' + esc(p.description) + '</p>' +
-    '<div class="glass-soft" style="padding:14px; margin-bottom:14px">' +
+    '<div class="summary">' +
     '<div style="display:flex;justify-content:space-between"><span>Premium</span><b>' + N(p.premium) + ' / week</b></div>' +
     '<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Cover limit</span><b>' + N(p.cover_limit) + '</b></div>' +
     '<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Cover period</span><b>' + (p.duration_weeks || 4) + ' weeks</b></div></div>' +
@@ -144,10 +144,10 @@ async function confirmBuy(planId) {
       '<div class="sheet-bg" onclick="if(event.target===this)closeSheet()">' +
       '<div class="sheet" style="position:relative"><button class="close-x" onclick="closeSheet()">✕</button>' +
       '<div class="sheet-b" style="text-align:center; padding-top:26px">' +
-      '<div style="font-size:52px">🛡️</div><h2>Cover active!</h2>' +
+      '<div class="success-mark"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div><h2>Cover is active</h2>' +
       '<p class="desc">Your ' + esc(p.name) + ' is live until ' + fmtDate(pol.end_date) + '.</p>' +
-      '<div class="glass-soft" style="padding:14px"><small style="color:var(--muted)">Policy code</small><div style="font-size:26px;font-weight:800;letter-spacing:2px">' + esc(pol.code) + '</div></div>' +
-      '<button class="cta" style="margin-top:16px" onclick="closeSheet();showView(\'policies\')">View my policies →</button>' +
+      '<div class="summary"><small style="color:var(--muted)">Policy code</small><div style="font-size:26px;font-weight:800;letter-spacing:2px">' + esc(pol.code) + '</div></div>' +
+      '<button class="cta" style="margin-top:16px" onclick="closeSheet();showView(\'policies\')">View my policies</button>' +
       '</div></div></div>';
     toast('Cover activated — ' + pol.code);
     renderWallet(); renderPlans();
@@ -168,7 +168,7 @@ async function renderPolicies() {
       '<span class="badge b-' + p.status + '">' + p.status + '</span></div>' +
       '<div class="meta">Policy ' + esc(p.code) + ' • Premium ' + N(p.premium) + '/week • Cover ' + N(p.cover_limit) + '</div>' +
       '<div class="meta2">' + fmtDate(p.start_date) + ' → ' + fmtDate(p.end_date) + '</div></div>';
-  }).join('') : '<div class="empty"><div class="big">📋</div>No policies yet.<br>Buy a cover plan to get protected.</div>';
+  }).join('') : '<div class="empty"><div class="big"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div>No policies yet.<br>Buy a cover plan to get protected.</div>';
 }
 
 async function renderClaims() {
@@ -181,7 +181,7 @@ async function renderClaims() {
       '<div class="meta2">' + esc(c.description) + '</div>' +
       (c.decision_note ? '<div class="meta2">Note: ' + esc(c.decision_note) + '</div>' : '') +
       '</div>';
-  }).join('') : '<div class="empty"><div class="big">📸</div>No claims yet.<br>File one if you suffer a loss.</div>';
+  }).join('') : '<div class="empty"><div class="big"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div>No claims yet.<br>File one if you suffer a loss.</div>';
 }
 
 async function renderTx() {
