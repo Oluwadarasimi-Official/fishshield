@@ -10,11 +10,9 @@
 <script src="fs-db.js"></script>
 </head>
 <body>
-<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
-
 <header class="top">
   <div class="top-in">
-    <div class="logo-mark">🛟</div>
+    <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
     <div class="brand"><b>FishShield</b><span>Cooperative dashboard</span></div>
     <div class="wal-chip" id="dashMode" style="display:none"><small>Mode</small><b id="dashModeTxt">Live</b></div>
   </div>
@@ -23,7 +21,7 @@
 <!-- PIN GATE -->
 <main class="wrap" id="view-pin">
   <div class="glass pin-box">
-    <div style="font-size:44px">🔐</div>
+    <div class="pin-mark"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
     <h2>Cooperative dashboard</h2>
     <p>Enter the staff PIN to see members, premiums and claims.</p>
     <div class="field"><label style="text-align:left">Staff PIN</label>
@@ -37,7 +35,7 @@
 <!-- DASHBOARD -->
 <main class="wrap hidden" id="view-dash">
   <h2 class="sec-t" style="margin-top:16px">Today at a glance</h2>
-  <p class="sec-s">Members, premiums and claims — updated live.</p>
+  <p class="sec-s">Members, premiums collected and claims awaiting review.</p>
 
   <div class="stats">
     <div class="glass stat"><small>Members</small><b id="stMembers">0</b><span>registered fishermen</span></div>
